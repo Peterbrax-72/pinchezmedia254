@@ -95,3 +95,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--cobalt);outline:none}
 .df{margin-top:20px;border-top:2px solid #FF7A1A;padding-top:8px;text-align:center;font-size:10.5px;color:#5A6078}
 .docprint{display:none}
 @media print{@page{size:A4;margin:12mm}.docprint{display:block!important;position:absolute;left:0;top:0;width:100%;border:0;border-radius:0;padding:0}.docprint,.docprint *{visibility:visible}.doc h2,.dkv,.dtb tr{break-inside:avoid}}
+
+/* tables: every row stays on one line; long names are trimmed with an ellipsis; very narrow screens scroll inside the card */
+.tw table{font-size:13.5px}.tw th,.tw td{white-space:nowrap;padding:10px 9px}
+.tw td.wrap{white-space:normal;min-width:200px}.tw td.clip{max-width:190px;overflow:hidden;text-overflow:ellipsis}
+.tw td .row{flex-wrap:nowrap;gap:6px}.tw .btn.sm{padding:6px 11px}.tw .btn.sm.danger{padding:6px 10px}
