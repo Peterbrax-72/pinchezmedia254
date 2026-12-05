@@ -1,7 +1,7 @@
 /* Pinchez Media 254 - Portal document generator.
    Admin fills a short form; the portal builds the branded document (quotation, agreement, receipt, reminder,
    handover certificate, change request, onboarding brief) with client and project details already in place.
-   Issued documents are saved to the client's account (no uploading). Clients open, print/save as PDF, or download Word. */
+   Issued documents are saved to the client's account (no uploading). Clients open, print, or download a PDF (not an editable file). */
 (function () {
 'use strict';
 const C = window.PORTAL_CONFIG, B = C.BUSINESS, DF = C.DOC || {};
@@ -158,12 +158,13 @@ function formFromSpec(fields) {
 /* ---------- viewing, printing, Word ---------- */
 function build(row) { const fn = RENDER[row.doc_type]; return fn ? fn(row.data || {}, { number: row.number, date: (row.data || {}).issued || String(row.created_at || '').slice(0, 10) }) : PM().h('p', { text: 'Unknown document type.' }); }
 function printNode(node) { const c = node.cloneNode(true); c.classList.add('docprint'); document.body.append(c); window.print(); setTimeout(() => c.remove(), 600); }
-function wordBlob(node) { const css = 'body{font-family:Arial,sans-serif;font-size:11pt;color:#0B1033}h2{color:#2338D6;font-size:14pt;border-left:4px solid #FF7A1A;padding-left:6px;margin-top:14pt}h3{font-size:11pt;margin:8pt 0 2pt}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccd;padding:4px 6px;text-align:left;font-size:10pt}.dt{text-align:right}.dh b{color:#2338D6}.df{margin-top:16pt;border-top:2px solid #FF7A1A;padding-top:4pt;font-size:9pt;color:#555;text-align:center}';
-  const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Document</title><style>' + css + '</style></head><body>' + node.outerHTML.replace(/src="\//g, 'src="' + location.origin + '/') + '</body></html>';
-  return new Blob(['\ufeff', html], { type: 'application/msword' }); }
+const loadJs = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load the PDF tools. Check your connection and try again.')); document.head.append(s); });
+let pdfReady = null;
+function pdfTools() { if (!pdfReady) pdfReady = (async () => { await loadJs('/portal/vendor/jspdf.umd.min.js'); await loadJs('/portal/vendor/jspdf.plugin.autotable.min.js'); await loadJs('/portal/pdf.js'); })().catch(e => { pdfReady = null; throw e; }); return pdfReady; }
 function openDoc(row) { const node = build(row), P = PM(); let close;
-  const dl = () => { const a = H('a', { href: URL.createObjectURL(wordBlob(node)), download: (row.title || 'document').replace(/[^\w.\- ]+/g, '') + '.doc' }); document.body.append(a); a.click(); a.remove(); };
-  close = P.modal([node, H('div', { class: 'acts', style: 'margin-top:16px' }, H('button', { class: 'btn', onclick: () => close() }, 'Close'), H('button', { class: 'btn', onclick: dl }, 'Download Word'), H('button', { class: 'btn pri', onclick: () => printNode(node) }, 'Print / save as PDF'))], true); }
+  const name = (row.title || 'document').replace(/[^\w.\- ]+/g, '').trim().replace(/\s+/g, '-') + '.pdf';
+  const dl = async e => { const b = e.currentTarget, label = b.textContent; b.disabled = true; b.textContent = 'Preparing PDF\u2026'; try { await pdfTools(); await window.PMPdf.save(node, name); } catch (x) { P.toast(x.message || 'Could not create the PDF', true); } b.disabled = false; b.textContent = label; };
+  close = P.modal([node, H('div', { class: 'acts', style: 'margin-top:16px' }, H('button', { class: 'btn', onclick: () => close() }, 'Close'), H('button', { class: 'btn', onclick: () => printNode(node) }, 'Print'), H('button', { class: 'btn pri', onclick: dl }, 'Download PDF'))], true); }
 const nextNumber = (type, existing) => { const y = new Date().getFullYear(), pfx = 'PM254-' + TYPES[type][1] + '-' + y + '-'; let n = (existing || []).filter(d => String(d.number).startsWith(pfx)).length + 1, no; do { no = pfx + String(n++).padStart(3, '0'); } while ((existing || []).some(d => d.number === no)); return no; };
 
 /* ---------- admin tab ---------- */

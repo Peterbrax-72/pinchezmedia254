@@ -53,7 +53,7 @@ Test everything once with a dummy client account before inviting real clients.
 If your database is already running, do this once: Supabase > SQL Editor > paste `portal/schema-update.sql` > Run. It adds the **Documents** feature, and the **Invoice** document type if you ran an earlier version.
 
 ## Generating documents (no uploading)
-Admin console > **Documents > New document**: choose the type (quotation, service agreement, invoice, receipt, payment reminder, handover certificate, change request, client onboarding brief), the client and the project. The portal fills in their details and your payment terms from `config.js`; add the specifics, **Preview**, then **Issue to client**. It appears in the client's **Files** tab, where they can open it, print or save it as PDF, or download it as Word. Edit the default terms (deposit, payment days, revisions and so on) in `config.js` under `DOC`.
+Admin console > **Documents > New document**: choose the type (quotation, service agreement, invoice, receipt, payment reminder, handover certificate, change request, client onboarding brief), the client and the project. The portal fills in their details and your payment terms from `config.js`; add the specifics, **Preview**, then **Issue to client**. It appears in the client's **Files** tab, where they can open it, print it, or download it as a PDF (a locked document, not an editable Word file). Edit the default terms (deposit, payment days, revisions and so on) in `config.js` under `DOC`.
 
 ## Day-to-day
 - Update a project's progress and milestones weekly, and post a short update. It is the main reason clients log in.
