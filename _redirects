@@ -41,3 +41,9 @@ https://peterbarakaphilip.netlify.app/*  https://pinchezmedia254.netlify.app/:sp
 /litestream-studio /litestream-studio.html 200
 /networld-vpn /networld-vpn.html 200
 /folio-pdf-editor /folio-pdf-editor.html 200
+/folio-privacy.html /folio-privacy 301!
+/networld-vpn-privacy.html /networld-vpn-privacy 301!
+/litestream-studio-privacy.html /litestream-studio-privacy 301!
+/folio-privacy /folio-privacy.html 200
+/networld-vpn-privacy /networld-vpn-privacy.html 200
+/litestream-studio-privacy /litestream-studio-privacy.html 200
