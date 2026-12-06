@@ -33,3 +33,11 @@ https://peterbarakaphilip.netlify.app/*  https://pinchezmedia254.netlify.app/:sp
 /privacy        /privacy.html   200
 /projects       /projects.html  200
 /terms          /terms.html     200
+/apps.html /apps 301!
+/litestream-studio.html /litestream-studio 301!
+/networld-vpn.html /networld-vpn 301!
+/folio-pdf-editor.html /folio-pdf-editor 301!
+/apps /apps.html 200
+/litestream-studio /litestream-studio.html 200
+/networld-vpn /networld-vpn.html 200
+/folio-pdf-editor /folio-pdf-editor.html 200
