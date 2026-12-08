@@ -47,3 +47,5 @@ https://peterbarakaphilip.netlify.app/*  https://pinchezmedia254.netlify.app/:sp
 /folio-privacy /folio-privacy.html 200
 /networld-vpn-privacy /networld-vpn-privacy.html 200
 /litestream-studio-privacy /litestream-studio-privacy.html 200
+/pc-monitor-and-controller.html /pc-monitor-and-controller 301!
+/pc-monitor-and-controller /pc-monitor-and-controller.html 200
