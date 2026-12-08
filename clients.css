@@ -1,7 +1,7 @@
 /* Brands I've worked with: scrolling showcase + pop-up (see clients-ui.js) */
 .cshow{position:relative;overflow:hidden;color:#fff;padding:38px 0 30px;background:radial-gradient(800px 420px at 92% 0%,rgba(255,122,26,.28),transparent 60%),linear-gradient(160deg,#2338D6 0%,#1a2bb0 55%,#0B1033 140%)}
 .cshow .chead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 28px;flex-wrap:wrap;width:min(100% - 2*var(--gut,24px),1280px);margin:0 auto}
-.cshow .chead h2{font-size:clamp(24px,3.4vw,42px);line-height:1.1;margin:0;color:#fff}.cshow .chead p{margin:0;opacity:.92;font-size:15.5px;max-width:42ch}
+.cshow .chead h2{font-size:clamp(24px,3.4vw,42px);line-height:1.1;margin:0;color:#fff;max-width:none;flex:0 1 auto}.cshow .chead p{margin:0;opacity:.92;font-size:15.5px;max-width:42ch}
 .cwrap{position:relative;margin-top:6px}.cview{overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.cview:active{cursor:grabbing}
 .ctrack{display:flex;gap:28px;width:max-content;padding:40px var(--gut,24px) 62px;will-change:transform}
 .ccard{appearance:none;border:0;background:none;padding:0;margin:0;position:relative;flex:none;width:clamp(272px,31vw,440px);cursor:pointer;text-align:left;color:inherit;font:inherit;border-radius:14px}
