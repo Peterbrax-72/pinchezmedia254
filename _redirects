@@ -51,3 +51,5 @@ https://peterbarakaphilip.netlify.app/*  https://pinchezmedia254.netlify.app/:sp
 /pc-monitor-and-controller /pc-monitor-and-controller.html 200
 /get.html /get 301!
 /get /get.html 200
+/pc-monitor-and-controller-privacy.html /pc-monitor-and-controller-privacy 301!
+/pc-monitor-and-controller-privacy /pc-monitor-and-controller-privacy.html 200
