@@ -7,6 +7,7 @@
      url    : their website, starting with https:// (or "")
      logo   : a file you put in /img/clients/, for example "/img/clients/aluta.webp" (or "" to show their initials)
      shot   : a screenshot of their website (about 1440 x 900), for example "/img/clients/aluta-site.webp" (or "" for a drawn preview)
+     story  : optional paragraph for the pop-up: what they needed, what you built, how it went (or leave it out)
      services : optional list of what you did for them, for example ["Web design", "Hosting", "SEO"]; leave it out to show all the services you offer
    Only list organisations that have agreed to be shown. */
 window.PM_CLIENTS = [

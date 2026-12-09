@@ -35,6 +35,7 @@
     var hd = el('div', 'chd'), tx = el('div'), h = el('h2', null, c.name); h.id = 'cdlg-title'; tx.appendChild(h);
     var meta = [c.sector, c.place].filter(Boolean).join(' \u00b7 '); if (meta) tx.appendChild(el('p', 'cmeta', meta)); hd.appendChild(logoChip(c, true)); hd.appendChild(tx); inn.appendChild(hd);
     if (c.work) inn.appendChild(el('p', null, 'What I did for them: ' + c.work + '.'));
+    if (c.story) { inn.appendChild(el('h3', null, 'The story')); String(c.story).split(/\n+/).forEach(function (t) { if (t.trim()) inn.appendChild(el('p', null, t.trim())); }); }
     var own = c.services && c.services.length; inn.appendChild(el('h3', null, own ? 'Services provided' : 'Services I offer to brands like this'));
     var grid = el('div', 'csv'); (own ? c.services.map(function (s) { return [s, '']; }) : SERVICES).forEach(function (s) { var d = el('div'); d.appendChild(el('b', null, s[0])); if (s[1]) d.appendChild(el('p', null, s[1])); grid.appendChild(d); }); inn.appendChild(grid);
     var acts = el('div', 'cacts'), a1 = el('a', 'cbt p', 'Start a project'); a1.href = '/contact?need=A%20website&service=Frontend%20Website'; acts.appendChild(a1);
@@ -69,8 +70,7 @@
     view.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && e.button !== 0) return; drag = true; glide = null; sx = e.clientX; sp = pos; ui.moved = false; });
     window.addEventListener('pointermove', function (e) { if (!drag) return; var dx = e.clientX - sx; if (Math.abs(dx) > 6) ui.moved = true; pos = sp - dx; apply(); });
     function up() { if (!drag) return; drag = false; setTimeout(function () { ui.moved = false; }, 0); } window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
-    view.addEventListener('mouseenter', function () { paused = true; }); view.addEventListener('mouseleave', function () { paused = false; });
-    host.addEventListener('focusin', function () { paused = true; }); host.addEventListener('focusout', function () { paused = false; });
+    host.addEventListener('focusin', function (e) { paused = !!(e.target.matches && e.target.matches(':focus-visible')); }); host.addEventListener('focusout', function () { paused = false; });
     view.addEventListener('scroll', function () { if (view.scrollLeft) { pos += view.scrollLeft; view.scrollLeft = 0; apply(); } });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(host);
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(measure, 150); });

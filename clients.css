@@ -5,8 +5,8 @@
 .cwrap{position:relative;margin-top:6px}.cview{overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.cview:active{cursor:grabbing}
 .ctrack{display:flex;gap:28px;width:max-content;padding:40px var(--gut,24px) 62px;will-change:transform}
 .ccard{appearance:none;border:0;background:none;padding:0;margin:0;position:relative;flex:none;width:clamp(272px,31vw,440px);cursor:pointer;text-align:left;color:inherit;font:inherit;border-radius:14px}
-.ccard:focus-visible{outline:3px solid #fff;outline-offset:8px}
-.cprev{display:block;position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.3);transition:transform .25s ease}.ccard:hover .cprev,.ccard:focus-visible .cprev{transform:translateY(-6px)}
+.ccard{transition:transform .22s ease}.ccard:hover,.ccard:focus-visible{transform:translateY(-8px) scale(1.07);z-index:3}.ccard:focus-visible{outline:3px solid #fff;outline-offset:8px}
+.cprev{display:block;position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.3);transition:box-shadow .22s ease}.ccard:hover .cprev{box-shadow:0 26px 54px rgba(0,0,0,.5)}
 .cbar{display:flex;gap:6px;align-items:center;height:26px;padding:0 12px;background:#E8EBF7}.cbar i{width:9px;height:9px;border-radius:50%;background:#B8C1F0;display:block}
 .cbody{position:absolute;left:0;right:0;top:26px;bottom:0;background:linear-gradient(150deg,var(--a),var(--b));padding:16px 18px;display:flex;flex-direction:column;gap:10px;color:#fff}
 .cnav{display:flex;gap:8px}.cnav i{height:6px;width:34px;border-radius:3px;background:rgba(255,255,255,.55);display:block}.cnav i:first-child{width:56px;background:#fff}
