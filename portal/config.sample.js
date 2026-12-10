@@ -26,22 +26,24 @@ window.PORTAL_CONFIG = {
     paypal: '[PayPal email or link]'
   },
   VAT_RATE: 0.16,
-  OFFER_DISCOUNT: 0.05,
+  OFFER_DISCOUNT: 0.02,
   // Rate card (used in the admin invoice builder and the "Request a service" panel)
   SERVICES: [
-    { name: 'Logo Design', cat: 'Design Services', price: 200 },
-    { name: 'Business Card Design', cat: 'Design Services', price: 200 },
-    { name: 'Brochure Design', cat: 'Design Services', price: 300 },
-    { name: 'Website Design', cat: 'Design Services', price: 1000 },
-    { name: 'Website Development', cat: 'E-commerce Development Services', price: 25000 },
-    { name: 'Point-of-Sale Development', cat: 'E-commerce Development Services', price: 10000 },
-    { name: 'PC App Development', cat: 'E-commerce Development Services', price: 10000 },
-    { name: 'Social Media Management', cat: 'Marketing Services', price: 2000 },
-    { name: 'SEO Services', cat: 'Marketing Services', price: 500 },
-    { name: 'Content Creation', cat: 'Marketing Services', price: 1000 },
-    { name: 'Google Business Profile Setup', cat: 'Marketing Services', price: 500 },
-    { name: 'Frontend Website', cat: 'Website Development', price: 10000 },
-    { name: 'Responsive 3D Frontend', cat: 'Website Development', price: 15000 },
-    { name: 'Full Stack Website + Hosting', cat: 'Website Development', price: 25000 }
+    { name: "Logo Design", cat: "Design Services", price: 200 },
+    { name: "Business Card Design", cat: "Design Services", price: 200 },
+    { name: "Brochure Design", cat: "Design Services", price: 300 },
+    { name: "Business Banner Design", cat: "Design Services", price: 450 },
+    { name: "Website Design", cat: "Design Services", price: 1000 },
+    { name: "Website Development", cat: "E-commerce Development Services", price: 25000 },
+    { name: "Point-of-Sale Development", cat: "E-commerce Development Services", price: 15000 },
+    { name: "PC App Development", cat: "E-commerce Development Services", price: 10000 },
+    { name: "Social Media Management", cat: "Marketing Services", price: 2000 },
+    { name: "SEO Services", cat: "Marketing Services", price: 500 },
+    { name: "Content Creation", cat: "Marketing Services", price: 1000 },
+    { name: "Google Business Profile Setup", cat: "Marketing Services", price: 500 },
+    { name: "Personal Blog / Portfolio Website", cat: "Website Development", price: 5000 },
+    { name: "Frontend Website", cat: "Website Development", price: 10000 },
+    { name: "Responsive 3D Frontend", cat: "Website Development", price: 15000 },
+    { name: "Full Stack Website + Hosting", cat: "Website Development", price: 25000 }
   ]
 };
