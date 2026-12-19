@@ -1,7 +1,6 @@
 /* Apps dropdown in the main menu (wide screens). Below 980px the menu is a swipeable row, so Apps goes straight to /apps. */
-.dd{position:relative;display:flex;align-items:center}
+.dd{position:relative;display:flex;align-items:center;padding-bottom:14px;margin-bottom:-14px}
 .ddm{display:none;position:absolute;top:100%;left:-14px;z-index:60;min-width:270px;padding:8px;background:#fff;color:#0B1033;border:2px solid #0B1033;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
-.ddm::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
 .dd:hover .ddm,.dd:focus-within .ddm{display:block}
 .bar nav .ddm a{display:block;box-sizing:border-box;padding:10px 14px;border-radius:8px;color:#0B1033;font-weight:600;font-size:15px;white-space:nowrap;box-shadow:none;min-height:0}
 .bar nav .ddm a:hover{background:#EEF1FF;color:#2338D6}
